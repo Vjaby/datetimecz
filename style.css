@@ -227,8 +227,39 @@ body {
     }
 }
 
+.hint {
+    margin-top: 40px;
+}
+
+.hint-button {
+    color: var(--format-button-color);
+    background-color: var(--format-button-bg-color);
+    border-radius: 5px;
+    border: 2px solid transparent;
+
+    &:focus {
+        border-color: var(--format-button-color);
+    }
+
+    &:hover {
+        background-color: var(--button-hover-bg-color);
+    }
+}
+
+.hint-text {
+    margin-top: 0;
+    font-family: monospace;
+    font-size: large;
+    background-color: var(--format-input-bg-color);
+    padding: 5px;
+    border-radius: 5px;
+    display: none;
+    overflow: hidden;
+}
+
+
 .cookie-text {
-    margin-top: 2rem;
+    margin-top: 40px;
     padding: 5px;
     border-radius: 5px;
     border: 1px solid red;

@@ -72,6 +72,11 @@ function onDomLoad() {
     let timeResetBtn = document.getElementById("time-format-reset-button");
     timeResetBtn.addEventListener("click", setFormat.bind(null, "time", defaultTimeFormat, true));
 
+
+    let hints = document.getElementsByClassName("hint-button");
+    for (i = 0; i < hints.length; i++) {
+        hints[i].addEventListener("click", toggleHint);
+    }
 }
 
 let formatTable = {
@@ -163,3 +168,15 @@ String.prototype.formatWithPadding = function () {
         return res;
     });
 };
+
+
+// https://www.w3schools.com/howto/howto_js_collapsible.asp
+function toggleHint() {
+    this.classList.toggle("active");
+    let content = this.nextElementSibling;
+    if (content.style.display === "block") {
+        content.style.display = "none";
+    } else {
+        content.style.display = "block";
+    }
+}
