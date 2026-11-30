@@ -51,13 +51,17 @@ function onDomLoad() {
     // set formats
     let dateFormatBtn = document.getElementById("date-format-button");
     dateFormatBtn.addEventListener("click", function () {
-        let newFormat = document.getElementById("date-format-input").value;
+        let userInput = document.getElementById("date-format-input").value;
+        let newFormat = inputToFormat(userInput);
         setFormat("date", newFormat, true);
     });
 
     let timeFormatBtn = document.getElementById("time-format-button");
     timeFormatBtn.addEventListener("click", function () {
-        let newFormat = document.getElementById("time-format-input").value;
+        let userInput = document.getElementById("time-format-input").value;
+        console.log(userInput);
+        let newFormat = inputToFormat(userInput);
+        console.log(newFormat);
         setFormat("time", newFormat, true);
     });
 
@@ -68,6 +72,33 @@ function onDomLoad() {
     let timeResetBtn = document.getElementById("time-format-reset-button");
     timeResetBtn.addEventListener("click", setFormat.bind(null, "time", defaultTimeFormat, true));
 
+}
+
+let formatTable = {
+    "YYYY" : "{0}",
+    "%Y" : "{0}",
+    "MM" : "{1}",
+    "%m" : "{1}",
+    "DD" : "{2}",
+    "%d" : "{2}",
+
+    "hh" : "{0}",
+    "%H" : "{0}",
+    "mm" : "{1}",
+    "%M" : "{1}",
+    "ss" : "{2}",
+    "%S" : "{2}",
+};
+
+function inputToFormat(userInput) {
+    let result = userInput.trim();
+
+    for (key of Object.keys(formatTable)) {
+        let replacement = formatTable[key];
+        result = result.replace(new RegExp(key), replacement);
+    }
+
+    return result;
 }
 
 
