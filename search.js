@@ -14,7 +14,7 @@ async function getJson(path) {
 
 document.addEventListener("DOMContentLoaded", onDomLoad);
 async function onDomLoad() {
-    let engines_promise = getJson("./engines.json")
+    let engines_promise = getJson("./engines.json");
     search_select = document.getElementById("search-select");
     search_button = document.getElementById("search-button");
     search_input = document.getElementById("search-input");
@@ -40,11 +40,11 @@ async function onDomLoad() {
 
 async function onSearchButtonClicked() {
     let search_text = search_input.value;
-    search_text = search_text.trim()
+    search_text = search_text.trim();
     if (search_text.length == 0) return;
 
     let search_engine = engines[search_select.value]["srch"];
-    let link = search_engine.format(search_text)
+    let link = search_engine.format(search_text);
     window.location.href = link;
 }
 
@@ -52,9 +52,9 @@ String.prototype.format = function () {
     let args = arguments;
     return this.replace(/{([0-9]+)}/g, function (match, index) {
         if (typeof args[index] == 'undefined') {
-            return match
+            return match;
         }
 
         return String(args[index]);
     });
-}
+};
